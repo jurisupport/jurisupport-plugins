@@ -18,6 +18,7 @@
 - **`/jurisupport:explainer-video`** - promo-content 쇼츠 원고로 판결·법 개정 설명 애니메이션(세로 1080×1920)을 만든다. 사람 없는 배경과 크로마 초록 위 캐릭터를 따로 생성해 조각으로 오리고, 브라우저 캔버스 엔진으로 팔 동작·눈 깜빡임·보드 타이핑·빨간 X·날짜 카드·숫자 카운터·화면 전환을 내레이션 어절 시각에 맞춰 움직인다. 시작할 때 Python·Pillow·numpy·Playwright 브라우저·ffmpeg·한글 글꼴·API 키를 점검하고 없으면 설치를 안내한다. 그림·음성 생성(유료)은 승인 후 진행. 설정: [docs/setup-explainer-video.md](docs/setup-explainer-video.md)
 - **`/jurisupport:narration-shorts`** - promo-content 쇼츠 원고(18~22문장)로 내레이션형 세로 쇼츠(사실적 장면 그림, 직접 찍은 영상 조각, 배경음악)를 만든다. 환경 점검·설치 안내는 explainer-video와 같다. 설정: [docs/setup-narration-shorts.md](docs/setup-narration-shorts.md)
 - **`/jurisupport:case-number-verify`** - 서면·AI 초안에 인용된 판결 사건번호가 실제로 있는지 대법원 사법정보공개포털 「허위 사건번호 확인」으로 확인한다. 자동입력방지 숫자는 사용자가 직접 넣는다. 존재 여부만 보는 1차 선별 도구이며, 인용 오류·취지 왜곡·지어낸 판시 문장은 판결 전문 대조로 확인한다. Node.js 18+·Google Chrome 필요.
+- **`/jurisupport:nts-taxlaw-search`** - 국세청 국세법령정보시스템에서 사전답변·질의회신·과세기준자문·불복 결정(과세적부·이의신청·심사·심판)·조세 판례·헌재 결정을 검색하고 본문을 읽는다. 문서번호(예: 조심2016서4361)로 바로 찾을 수 있다. 로그인·인증키 불필요, Python 3 표준 라이브러리만 사용. 정식 API가 아니라 사이트 화면의 요청을 이용하므로 사이트 개편 때 갱신이 필요하다.
 - **`/jurisupport:offline-law-fallback`** - 법제처 OC 키 발급 전 시연·실습용 오프라인 법령 전문 스냅샷. 헌법, 민법, 민사소송법, 형법, 형사소송법, 상법, 주요 특별형법을 포함한다. 실제 제출 전에는 온라인 재검증 필수.
 
 ### 참조하는 공개 인프라
@@ -227,6 +228,7 @@ git commit -m "Keep the public playbook aligned with supported workflows"
 
 ## 버전
 
+0.2.26 - nts-taxlaw-search 추가(국세법령정보시스템 세법해석례·심판례·판례 검색과 본문 조회, 문서번호 정확 일치 조회, 오프라인 회귀 시험)
 0.2.25 - explainer-video 조각 도구를 python3 -I로 실행할 때 같은 폴더 모듈을 못 찾던 문제 수정
 0.2.24 - explainer-video를 조각 애니메이션으로 교체(배경·캐릭터 분리 생성 → 크로마키·부위 측정 → 캔버스 엔진 렌더, 장면 정의 scene.json, 어절 앵커 타이밍, 효과음 합성, 환경 점검에 numpy·Playwright 추가)
 0.2.23 - case-number-verify 추가(판결 사건번호 존재 확인, 캡차는 사용자가 입력, 1차 선별용 경고)
