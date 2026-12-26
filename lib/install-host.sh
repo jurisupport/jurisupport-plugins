@@ -5,7 +5,7 @@ jurisupport_select_host() {
   while [[ $# -gt 0 ]]; do
     case "$1" in
       --host)
-        [[ $# -gt 1 ]] || { echo 'ERROR: --host claude|codex|both' >&2; return 1; }
+        [[ $# -gt 1 ]] || { echo 'ERROR: --host claude|codex|both|antigravity|all' >&2; return 1; }
         selected="$2"; shift ;;
       --host=*) selected="${1#*=}" ;;
     esac
@@ -22,21 +22,21 @@ jurisupport_select_host() {
         selected=both
         echo 'PLAN: 설치된 CLI가 없어 두 호스트의 계획을 표시합니다. --host로 선택할 수 있습니다.' >&2
       elif [[ -t 0 ]]; then
-        read -r -p '사용할 앱을 선택하세요 (claude/codex/both): ' selected || return 1
+        read -r -p '사용할 앱을 선택하세요 (claude/codex/both/antigravity/all): ' selected || return 1
       else
-        echo 'ERROR: 설치 대상이 필요합니다. --host claude|codex|both 또는 JURISUPPORT_HOST를 지정하세요.' >&2
+        echo 'ERROR: 설치 대상이 필요합니다. --host claude|codex|both|antigravity|all 또는 JURISUPPORT_HOST를 지정하세요.' >&2
         return 1
       fi
     fi
   fi
   case "$selected" in
-    claude|codex|both) export JURISUPPORT_HOST="$selected" ;;
-    *) echo "ERROR: 알 수 없는 호스트: $selected (claude|codex|both)" >&2; return 1 ;;
+    claude|codex|both|antigravity|all) export JURISUPPORT_HOST="$selected" ;;
+    *) echo "ERROR: 알 수 없는 호스트: $selected (claude|codex|both|antigravity|all)" >&2; return 1 ;;
   esac
 }
 
 jurisupport_has_host() {
-  [[ "$JURISUPPORT_HOST" == "$1" || "$JURISUPPORT_HOST" == both ]]
+  [[ "$JURISUPPORT_HOST" == "$1" || "$JURISUPPORT_HOST" == all || ( "$JURISUPPORT_HOST" == both && ( "$1" == claude || "$1" == codex ) ) ]]
 }
 
 # Windows desktop config roots may use C:\... while these installers use Git Bash.
@@ -45,6 +45,7 @@ jurisupport_path() {
 }
 
 jurisupport_skill_roots() {
+  if jurisupport_has_host antigravity; then jurisupport_path "${3:-$HOME/.gemini/config/skills}"; fi
   if jurisupport_has_host claude; then jurisupport_path "${1:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills}"; fi
   if jurisupport_has_host codex; then jurisupport_path "${2:-${CODEX_HOME:-$HOME/.codex}/skills}"; fi
 }

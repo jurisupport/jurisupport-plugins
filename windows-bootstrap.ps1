@@ -285,8 +285,8 @@ function New-SupportBundle {
                 'jq --version',
                 'rclone version'
             )
-            if ($PluginHost -ne 'codex') { $commands += 'claude.cmd --version' }
-            if ($PluginHost -ne 'claude') { $commands += 'codex.cmd --version' }
+            if ($PluginHost -in @('claude', 'both', 'all')) { $commands += 'claude.cmd --version' }
+            if ($PluginHost -in @('codex', 'both', 'all')) { $commands += 'codex.cmd --version' }
             foreach ($command in $commands) {
                 "`n> $command"
                 try {
@@ -304,8 +304,8 @@ function New-SupportBundle {
         Invoke-SupportCapture -Path $envPath -Title 'npm config' -ScriptBlock {
             "prefix=$(npm config get prefix)"
             "cache=$(npm config get cache)"
-            if ($PluginHost -ne 'codex') { npm list -g --depth=0 @anthropic-ai/claude-code }
-            if ($PluginHost -ne 'claude') { npm list -g --depth=0 @openai/codex }
+            if ($PluginHost -in @('claude', 'both', 'all')) { npm list -g --depth=0 @anthropic-ai/claude-code }
+            if ($PluginHost -in @('codex', 'both', 'all')) { npm list -g --depth=0 @openai/codex }
         }
 
         $repoDir = Join-Path $env:USERPROFILE 'jurisupport-plugins'
@@ -618,10 +618,10 @@ function Resolve-PluginHost {
         if ($hasClaude -and $hasCodex) { return 'both' }
         if ($hasCodex) { return 'codex' }
         if ($hasClaude) { return 'claude' }
-        $Requested = Read-Host '사용할 앱을 선택하세요 (claude/codex/both)'
+        $Requested = Read-Host '사용할 앱을 선택하세요 (claude/codex/both/antigravity/all)'
     }
-    if ($Requested -notin @('claude', 'codex', 'both')) {
-        throw '설치 대상은 claude, codex, both 중 하나여야 합니다. -PluginHost 또는 JURISUPPORT_HOST로 지정하세요.'
+    if ($Requested -notin @('claude', 'codex', 'both', 'antigravity', 'all')) {
+        throw '설치 대상은 claude, codex, both, antigravity, all 중 하나여야 합니다. -PluginHost 또는 JURISUPPORT_HOST로 지정하세요.'
     }
     return $Requested.ToLowerInvariant()
 }
@@ -643,6 +643,9 @@ function Install-CodexClient {
 
 if (-not $PluginHost) { $PluginHost = $env:JURISUPPORT_HOST }
 $PluginHost = Resolve-PluginHost -Requested $PluginHost
+if ($PluginHost -in @('antigravity', 'all') -and -not (Resolve-ExternalCommand -Names @('agy.exe', 'agy'))) {
+    throw 'Antigravity CLI (agy)를 설치하고 PATH를 확인하세요.'
+}
 # Git Bash의 install.sh와 선택 toolkit이 같은 호스트를 사용합니다.
 $env:JURISUPPORT_HOST = $PluginHost
 
@@ -762,8 +765,8 @@ $packages = @(
     @{ Name = 'rclone (클라우드 파일 동기화)';    Ids = @('Rclone.Rclone');            Required = $false }
 )
 
-if ($PluginHost -eq 'codex') {
-    $packages = @($packages | Where-Object { $_.Ids[0] -in @('Git.Git', 'OpenJS.NodeJS.LTS') })
+if ($PluginHost -in @('codex', 'antigravity')) {
+    $packages = @($packages | Where-Object { $_.Ids[0] -in @('Git.Git', 'OpenJS.NodeJS.LTS', 'Python.Python.3.12') })
 }
 $total = $packages.Count
 $i = 0
@@ -855,7 +858,7 @@ if ($failedOptional.Count -gt 0) {
 # 2-B. Ghostscript (winget 카탈로그에 없음 → GitHub release 직접 다운로드)
 # ============================================================
 Write-Host ""
-if ($PluginHost -ne 'codex') {
+if ($PluginHost -in @('claude', 'both', 'all')) {
 Write-Host "[추가] Ghostscript (OCRmyPDF 의존성, winget 카탈로그 부재)" -ForegroundColor Cyan
 
 $gsInstalled = Get-Command gswin64c -ErrorAction SilentlyContinue
@@ -924,11 +927,11 @@ if (Test-Path $gitBash) {
 # ============================================================
 # 3. Claude Code (npm 글로벌)
 # ============================================================
-if ($PluginHost -ne 'claude') {
+if ($PluginHost -in @('codex', 'both', 'all')) {
     Write-Step '3. Codex CLI (npm install -g)'
     Install-CodexClient
 }
-if ($PluginHost -ne 'codex') {
+if ($PluginHost -in @('claude', 'both', 'all')) {
 Write-Step "3. Claude Code (npm install -g)"
 
 $NpmCommand = Resolve-ExternalCommand -Names @('npm.cmd', 'npm.exe', 'npm')
@@ -1111,7 +1114,9 @@ if (-not (Test-Path $gitBash)) {
     $BootstrapHadErrors = $true
     New-SupportBundle -Reason "install-sh-not-found" | Out-Null
 } else {
-    if ($PluginHost -eq 'codex') {
+    if ($PluginHost -eq 'antigravity') {
+        Write-Host 'Antigravity에 JuriSupport를 설치합니다.'
+    } elseif ($PluginHost -eq 'codex') {
         Write-Host 'Codex 기본 플러그인과 보조 스킬을 설치합니다. 선택 toolkit과 MCP는 설치 후 안내합니다.' -ForegroundColor Cyan
     } else {
     @"
@@ -1169,7 +1174,10 @@ $completionStatus = if ($BootstrapHadErrors) {
 }
 $completionColor = if ($BootstrapHadErrors) { "Yellow" } else { "Green" }
 
-if ($PluginHost -ne 'claude') {
+if ($PluginHost -in @('antigravity', 'all')) {
+    Write-Host "$completionStatus Antigravity 등록은 agy plugin list로 확인하세요."
+}
+if ($PluginHost -in @('codex', 'both', 'all')) {
     @"
 
 $completionStatus
@@ -1183,7 +1191,7 @@ Codex를 열거나 새 터미널에서 codex.cmd를 실행하고 로그인하세
 전체 가이드: $repoDir\README.md
 "@ | Write-Host -ForegroundColor $completionColor
 }
-if ($PluginHost -ne 'codex') {
+if ($PluginHost -in @('claude', 'both', 'all')) {
 @"
 
 ============================================================

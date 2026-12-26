@@ -1,4 +1,19 @@
-# Claude Code / Codex 호환성 확인
+# Claude Code·Codex·Antigravity 호환성 확인
+
+## 0.2.28 개발본
+
+`python3 -B tests/workspace_cloud_test.py`는 별도 임시 DB 두 개와 모의 계정 서버로 전송 재시도, 계정 교체, 사무소 분리, 인계, 삭제 전파, 스킬 적용 승인과 동시 편집을 확인한다. 서버·리걸 터미널·안드로이드 적용 및 실제 계정 검증은 플러그인 설치와 별도다.
+
+## 0.2.27 로컬 공유
+
+세 호스트의 기본 플러그인 16개 스킬을 검사한다. 모델의 실제 추론과 도구의 로컬 동작을 구분한다. 검사 계정의 설정과 사건 자료를 사용하지 않는다.
+
+- `python3 tests/shared_workspace_test.py`는 사건 분리, 동시 변경, 인계, 선택한 메모 가져오기, 복원, 비밀값 형식 차단, 스킬 충돌, 24,000바이트 본문 한도를 확인한다.
+- `python3 tests/shared_hosts_smoke.py`는 Mac·Linux에 세 CLI가 있을 때 임시 홈에서 실행한다. Claude 플러그인 검사와 등록, Codex 입력 목록, Antigravity 엄격 검사·설치·재설치 및 제거를 확인한다. 각 설치 경로의 프로그램을 직접 실행해 공동 메모리, 인계, 개인 스킬, 제거 후 보존을 확인한다. 모델 API 요청은 하지 않는다.
+- `bash tests/install_host_test.sh`와 `pwsh -NoProfile -File tests/windows_install_host_test.ps1`는 설치 분기와 명령을 검증한다. 실제 Windows 설치, 모바일 기기 동기화, 모델별 법률 결과 검증은 별도다.
+- 스킬 실행 지침에 따른 조회와 저장이다. 다른 앱의 내장 메모리나 전체 채팅 기록을 복제하지 않는다. 데이터베이스의 버전 충돌 검사는 별도 사건 CSV나 외부 서비스 변경을 잠그지 않는다.
+
+## 이전 0.2.12 검사 기록
 
 확인일: 2026-09-12. 대상: JuriSupport 0.2.12 소스. 검사 명령은 저장소 루트에서 실행한다.
 

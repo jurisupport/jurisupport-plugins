@@ -168,9 +168,9 @@ install_pkg() {
 
 install_pkg "git"     "git"         "git"
 install_pkg "node"    "node"        "nodejs"
+install_pkg "python3" "python@3.11" "python3"
 if jurisupport_has_host claude; then
   install_pkg "jq"      "jq"          "jq"
-  install_pkg "python3" "python@3.11" "python3"
   install_pkg "rclone"  "rclone"      "rclone"
 fi
 
@@ -201,6 +201,10 @@ fi
 # ============================================================
 step "4. 선택한 CLI 설치 ($JURISUPPORT_HOST)"
 
+if jurisupport_has_host antigravity && ! command -v agy >/dev/null 2>&1; then
+  if is_dry_run; then info "PLAN: Antigravity CLI (agy) 확인"
+  else error "Antigravity CLI (agy)를 설치하고 PATH를 확인하세요."; fi
+fi
 for client in claude codex; do
   jurisupport_has_host "$client" || continue
   if command -v "$client" >/dev/null 2>&1; then

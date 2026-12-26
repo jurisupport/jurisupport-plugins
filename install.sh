@@ -47,6 +47,19 @@ step()  {
   printf '%b+----------------------------------------------------------+%b\n' "$CYAN" "$NC"
 }
 
+if jurisupport_has_host antigravity; then
+  if is_dry_run; then
+    info 'PLAN: agy plugin validate --strict → agy plugin install jurisupport (공개 파일만)'
+  else
+    source "$TOOLKIT_DIR/lib/python-detect.sh"
+    case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) PLATFORM=windows ;; esac
+    select_python 3.9 || error '공동 메모리에는 Python 3.9 이상이 필요합니다.'
+    run_python -I "$TOOLKIT_DIR/scripts/install_antigravity.py"
+    info 'Antigravity 설치 완료. 새 세션에서 공동 메모리를 확인하세요. MCP 인증은 별도입니다.'
+  fi
+  [[ "$JURISUPPORT_HOST" == antigravity ]] && exit 0
+fi
+
 # Codex uses its native plugin CLI; the full Claude flow remains below.
 if jurisupport_has_host codex; then
   source "$TOOLKIT_DIR/lib/install-codex.sh"

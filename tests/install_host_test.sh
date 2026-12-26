@@ -28,6 +28,14 @@ jurisupport_select_host --host=both
 [[ "$JURISUPPORT_HOST" == both ]]
 if jurisupport_select_host --host unknown 2>/dev/null; then exit 1; fi
 if jurisupport_select_host --host 2>/dev/null; then exit 1; fi
+jurisupport_select_host --host antigravity
+jurisupport_has_host antigravity
+! jurisupport_has_host claude
+! jurisupport_has_host codex
+jurisupport_select_host --host all
+for client in claude codex antigravity; do jurisupport_has_host "$client"; done
+jurisupport_select_host --host both
+! jurisupport_has_host antigravity
 TEST_CLIENTS=''
 if JURISUPPORT_HOST=auto jurisupport_select_host </dev/null 2>/dev/null; then exit 1; fi
 (DRY_RUN=1; JURISUPPORT_HOST=auto; jurisupport_select_host </dev/null; [[ "$JURISUPPORT_HOST" == both ]]) 2>/dev/null
@@ -111,6 +119,10 @@ output="$(
 grep -Fq "${CODEX_HOME:-$HOME/.codex}/skills/clean-legal-db" "$TEST_DEST/file-calls"
 printf 'ok - unattended Codex entry point uses fake client and only Codex destinations\n'
 
+output="$(bash "$ROOT/install.sh" --host antigravity --plan)"
+[[ "$output" == *'agy plugin install'* && "$output" != *'claude plugin'* && "$output" != *'codex plugin'* ]]
+output="$(bash "$ROOT/install.sh" --host all --plan)"
+[[ "$output" == *'agy plugin install'* && "$output" == *'Hook 등록'* && "$output" == *'codex plugin add'* ]]
 output="$(JURISUPPORT_HOST=codex bash "$ROOT/install.sh" --plan)"
 [[ "$output" == *'codex plugin add jurisupport@jurisupport-plugins'* ]]
 [[ "$output" != *'claude plugin'* && "$output" != *'.claude/'* ]]
