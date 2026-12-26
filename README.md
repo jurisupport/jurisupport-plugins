@@ -9,7 +9,7 @@
 ![Locale](https://img.shields.io/badge/Locale-ko--KR-red)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-Supported-orange)
 ![Codex](https://img.shields.io/badge/Codex-Supported-blue)
-![Version](https://img.shields.io/badge/Version-0.2.26-green)
+![Version](https://img.shields.io/badge/Version-0.2.28-green)
 
 ## Claude Code에 링크를 주고 설치 맡기기
 
@@ -43,24 +43,33 @@ korean-law MCP는 [브라우저 초기설정 지원](guides/07_law_openapi_key.m
 
 ## 한 줄 요약
 
-사건자료를 바탕으로 **사실관계 정리 → 쟁점 추출 → 법령·판결 검증 → 서면 작성**을 지원합니다. Claude Code와 Codex 중 사용하는 환경에 설치하면 됩니다. 법률 근거 확인과 변호사의 최종 검토가 필요하며, 법원 전자제출은 사용자가 직접 수행합니다.
+사건자료를 바탕으로 **사실관계 정리 → 쟁점 추출 → 법령·판결 검증 → 서면 작성**을 지원합니다. Claude Code·Codex·Antigravity 중 사용하는 환경에 설치하면 됩니다. 법률 근거 확인과 변호사의 최종 검토가 필요하며, 법원 전자제출은 사용자가 직접 수행합니다.
 
 > 🏆 **제15회 변호사시험 선택형 3과목 평가에서 각각 3회 만점** — JuriSupport 법률 리서치 도구 사용 조건에서 [공법 40/40](https://github.com/jurisupport/korean-bar-exam-agent-eval)·[민사법 70/70](https://github.com/jurisupport/korean-bar-exam-agent-eval-civil)·[형사법 40/40](https://github.com/jurisupport/korean-bar-exam-agent-eval-criminal)을 각각 3회 모두 기록했습니다.
 
 ---
 
-## 0.2.12: Claude·Codex 공통 지원
+## 0.2.28 공동 메모리와 스킬
 
-| 사용하는 환경 | 설치 대상 | 확인한 모델 |
+계정 동기화는 기본적으로 꺼져 있습니다. 전용 서버 적용 후 같은 쥬리서포트 계정으로 연결한 기기에서 변경 알림을 받고 다른 기기의 최신 기록을 가져옵니다. 사용자가 켜면 기존 기록의 최신 내용도 전송됩니다. 스킬 수신과 변경 충돌은 검토 대기에 남습니다. 사무소 전체 공개는 사용자가 지정한 공통 항목에만 적용됩니다. [사용법과 적용 범위](plugins/jurisupport/skills/shared-workspace/SKILL.md)를 참조하세요.
+
+같은 컴퓨터와 OS 계정을 사용하는 Claude Code·Codex·Antigravity가 사무소 규칙과 사건별 인계를 함께 씁니다. 예를 들어 Claude에서 “앞으로 서면에 판결이라고 쓰도록 공동 메모리에 기억해”라고 요청한 뒤 Codex에서 “공동 메모리에서 문체 규칙을 확인해”라고 시험할 수 있습니다.
+
+| 설치 대상 | Mac·Linux 또는 Git Bash | Windows PowerShell |
 |---|---|---|
-| Claude Code | `--host claude` | Claude Opus 5 |
-| Codex | `--host codex` | GPT-6 Astra · GPT-5.6 Sol |
-| 두 환경 함께 | `--host both` | 각 세션에서 선택한 모델 상속 |
+| Claude Code | `--host claude` | `-PluginHost claude` |
+| Codex | `--host codex` | `-PluginHost codex` |
+| Antigravity | `--host antigravity` | `-PluginHost antigravity` |
+| Claude Code와 Codex | `--host both` | `-PluginHost both` |
+| 세 환경 전체 | `--host all` | `-PluginHost all` |
 
-- **Codex 전용 설치에 Claude 계정·프로그램을 요구하지 않습니다.**
-- 질문·파일 경로·MCP 도구를 실제 실행 환경에 맞추고, 승인된 작성·검증 작업은 불필요한 중간 승인 없이 이어갑니다.
-- 프로필 웹 동의, 외부 전송 승인, 개인정보 보호와 법률 근거 검증은 유지합니다.
-- 세 모델의 가상 사건 조회·도구 선택·동의 경계 검사를 통과했습니다. 전체 법률 업무나 모든 운영체제 설치를 보증하는 결과는 아닙니다. [검증 범위](plugins/jurisupport/COMPATIBILITY.md)
+저장소 루트에서 `bash install.sh --host all --plan`으로 설치 범위를 확인하고 `bash install.sh --host all`로 실행합니다. Windows 초기 설치는 `.\windows-bootstrap.ps1 -PluginHost all`입니다. Antigravity는 미리 설치한 `agy` CLI를 사용합니다. 자동 선택은 기존 Claude·Codex 검출 방식을 유지하므로 Antigravity는 명시적으로 선택하세요. 이전에 등록한 Git 마켓플레이스를 사용하는 앱은 그 소스에서 업데이트합니다. 설치 후 각 앱에서 실제 버전과 shared-workspace 활성화를 확인하세요.
+
+- 공동 저장소는 Python 3.9 이상과 현재 사용자의 로컬 폴더를 사용합니다. 처음 기록하면 `~/.jurisupport/shared.db`가 생깁니다. 테스트용 분리는 `JURISUPPORT_HOME`으로 설정합니다. 개인 스킬의 앱별 설치 경로는 이 변수와 별개입니다.
+- 사건 인계는 “C001 사건의 초안 작업을 인계해”, “C001 사건의 초안 작업을 이어서 해”처럼 고유 ID를 지정합니다. 공통 기억과 해당 사건만 조회합니다. 같은 항목의 동시 수정은 충돌로 알려 줍니다.
+- 개인 스킬은 “이 폴더를 공동 스킬로 등록해”라고 요청한 뒤, 수정할 때 “공동 스킬에도 동기화해”라고 요청합니다. 변경 이력에서 복원할 수 있습니다. 스킬 목록이 갱신되지 않으면 새 세션을 시작하세요.
+- [공동 작업 사용법](plugins/jurisupport/skills/shared-workspace/SKILL.md)에서 선택한 메모 가져오기, 기기 간 단일 항목 이동, 이력과 복원 절차를 확인할 수 있습니다. 앱의 내장 대화 기록과 토큰은 수집하지 않습니다. DB는 평문이며 같은 OS 사용자에 대한 접근 통제 기능은 없습니다. 사건 원문과 인증정보를 넣지 마세요.
+- 사용 모델과 추론 설정은 각 세션을 따릅니다. MCP 연결과 외부 전송 승인은 호스트별로 확인합니다. Claude용 보호 Hook은 Claude에서만 실행됩니다. [호환성 검사 범위](plugins/jurisupport/COMPATIBILITY.md)
 
 ## 그간의 주요 업데이트
 
@@ -98,7 +107,7 @@ JuriSupport는 초기 프로토타입 이후, 설치 안정성·송무 작성 �
 
 ## 빠른 시작
 
-**Claude Code 또는 Codex 중 사용하는 환경을 선택할 수 있습니다.** Codex만 사용하는 경우 Claude 설치·계정은 필요하지 않습니다. 플러그인은 현재 세션의 모델을 상속하며 Codex의 GPT-6 Astra·GPT-5.6 Sol을 특정 모델로 바꾸지 않습니다.
+**Claude Code·Codex·Antigravity 중 사용하는 환경을 선택할 수 있습니다.** Codex만 사용하는 경우 Claude 설치·계정은 필요하지 않습니다. 플러그인은 현재 세션의 모델을 상속하며 Codex의 GPT-6 Astra·GPT-5.6 Sol을 특정 모델로 바꾸지 않습니다.
 
 ### Codex에서 플러그인만 설치
 
@@ -168,7 +177,7 @@ WSL2를 선호하시면 [WINDOWS_WSL.md](WINDOWS_WSL.md) (W2 옵션) 참조 — 
 
 ### 사전 준비
 
-- 사용할 **Claude Code 또는 Codex의 설치·로그인** — 해당 서비스에서 사용할 수 있는 계정 필요
+- 사용할 **Claude Code·Codex·Antigravity 중 해당 앱의 설치·로그인** — 해당 서비스에서 사용할 수 있는 계정 필요
 - (Mac/Linux) 관리자 비밀번호 — Homebrew 설치 시 1회 입력
 - (Windows) winget 사용 가능한 Windows 10 22H2+ 또는 Windows 11
 
@@ -266,8 +275,8 @@ Claude 설치 경로의 한 줄 설치는 이 패키지 외에 아래 JuriSuppor
 
 ## 사전 준비물
 
-1. **사용할 호스트의 계정** — Claude Code 또는 Codex에서 로그인 가능해야 함
-2. **선택한 호스트 설치** — Claude Code 또는 Codex CLI. 플러그인 설치만으로 다른 호스트를 요구하지 않음
+1. **사용할 호스트의 계정** — 선택한 앱에서 로그인 가능해야 함
+2. **선택한 호스트 설치** — Claude Code, Codex 또는 Antigravity CLI. 플러그인 설치만으로 다른 호스트를 요구하지 않음
 3. **Homebrew** (macOS) 또는 apt (Linux)
 4. **Python 3.9+** (3.10+ 권장)
 5. **법제처 Open API 키** — korean-law MCP 정식 법령·판례 조회용. 발급 전에도 설치와 실습은 가능하며, 오프라인 법령 폴백을 사용합니다 ([발급 가이드](guides/07_law_openapi_key.md))

@@ -61,6 +61,13 @@ UNINSTALL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$UNINSTALL_DIR/lib/install-host.sh"
 jurisupport_select_host "$@"
 UNINSTALL_STATUS=0
+if jurisupport_has_host antigravity; then
+  if ask 'Antigravity의 JuriSupport 등록을 제거할까요? 공동 메모리와 개인 스킬은 보존합니다.'; then
+    if $DRY_RUN; then warn '[dry-run] agy plugin uninstall jurisupport'
+    else agy plugin uninstall jurisupport || UNINSTALL_STATUS=$?; fi
+  fi
+  [[ "$JURISUPPORT_HOST" == antigravity ]] && exit "$UNINSTALL_STATUS"
+fi
 if jurisupport_has_host codex; then
   step 1 "Codex 플러그인·보조 스킬 제거 (toolkit 데이터 보존)"
   if $DRY_RUN || command -v codex >/dev/null 2>&1; then

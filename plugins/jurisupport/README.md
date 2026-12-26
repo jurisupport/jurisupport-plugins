@@ -1,10 +1,11 @@
 # JuriSupport
 
-**Claude Code와 Codex에서 사용하는** 한국 송무 워크플로우와 변호사 개인 프로필 완성 플러그인. 사건 인테이크부터 서면 정본 등록·PDF 추출까지 일관된 절차로 처리하고, 본인의 업무 경험과 자료를 바탕으로 스스로 읽고 활용할 수 있는 개인 프로필을 완성해 원하면 JuriSupport에도 올릴 수 있게 돕는다. 법원 전자제출 자체는 자동화하지 않으며, 사용자가 직접 수행한다.
+**Claude Code·Codex·Antigravity에서 사용하는** 한국 송무 워크플로우와 변호사 개인 프로필 완성 플러그인. 사건 인테이크부터 서면 정본 등록·PDF 추출까지 일관된 절차로 처리하고, 본인의 업무 경험과 자료를 바탕으로 스스로 읽고 활용할 수 있는 개인 프로필을 완성해 원하면 JuriSupport에도 올릴 수 있게 돕는다. 법원 전자제출 자체는 자동화하지 않으며, 사용자가 직접 수행한다.
 
 ## 무엇이 들어있나
 
 ### 스킬 (이 플러그인)
+- **[shared-workspace](skills/shared-workspace/SKILL.md)** - 사무소 공동 기억, 사건별 업무 인계, 개인 스킬 동기화와 복원. Python 3.9 이상을 사용한다.
 - **`/jurisupport:cold-start-interview`** - 사무소 플레이북 학습 (최초 1회). 의뢰인 호칭 규칙, 인용 표기 정책, 파일 포맷, 사건기록 저장 위치, CSV 사건 인덱스 경로 등을 인터뷰하여 `~/.jurisupport/playbook.md`를 채운다.
 - **`/jurisupport:brief-protocol`** - 준비서면 작성 표준 절차 (intake → 사건기록 → 쟁점 → 교과서·판결 검증 → MD 초안 → 정본 등록 → PDF 추출까지의 오케스트레이션).
 - **`/jurisupport:mock-hearing`** - 전문 모의변론. 제출 전 서면·사건이론을 청구권규범·요건사실·입증책임·항변/재항변·판결 유추/구별 순서로 재구성하고, JuriSupport·korean-law·법고을·legal-books·case-records·court-forms 등 가용 자원을 이용해 근거를 검증한 뒤 구조화된 평결(제출가능/보강/재구성/출구)과 보강 과제를 낸다. brief-protocol 인용 검증 통과 후 선택 단계로 연계.
@@ -157,7 +158,7 @@ codex plugin add jurisupport@jurisupport-plugins
 
 > JuriSupport 준비서면 작성 프로토콜로 이 자료의 초안을 작성하고 인용 검증까지 해줘.
 
-플러그인에는 8개 스킬, 공통 실행 규칙, 플레이북 템플릿, CSV 사건 인덱스 프로그램, 오프라인 법령 스냅샷이 포함된다. **플러그인 설치는 저장소의 `install.sh`를 자동 실행하지 않는다.** 외부 MCP·보조 검색 프로그램·서적/사건 DB는 별도다. 없어도 로컬 자료로 가능한 작업은 진행하지만, 확인하지 못한 법률 근거를 검증 완료로 표시하지 않는다.
+플러그인에는 16개 스킬, 공통 실행 규칙, 플레이북 템플릿, CSV 사건 인덱스 프로그램, 오프라인 법령 스냅샷이 포함된다. **플러그인 설치는 저장소의 `install.sh`를 자동 실행하지 않는다.** 외부 MCP·보조 검색 프로그램·서적/사건 DB는 별도다. 없어도 로컬 자료로 가능한 작업은 진행하지만, 확인하지 못한 법률 근거를 검증 완료로 표시하지 않는다.
 
 ### 보조 스킬과 함께 설치
 
@@ -227,6 +228,11 @@ git commit -m "Keep the public playbook aligned with supported workflows"
 ⚠️ **레거시 `CLAUDE.md`나 `~/.jurisupport/playbook.md`를 git에 커밋하지 말 것.** 개인정보 노출 위험.
 
 ## 버전
+
+
+0.2.28 - 계정별 동기화, 오프라인 복구, 스킬 검토 대기, 사무소 선택 공유. 별도 서버 적용이 필요하다.
+
+0.2.27 - 공동 메모리·사건 인계·개인 스킬 공유, Antigravity 설치 지원, 모의변론 자료 분리. [사용법](skills/shared-workspace/SKILL.md)
 
 0.2.26 - nts-taxlaw-search 추가(국세법령정보시스템 세법해석례·심판례·판례 검색과 본문 조회, 문서번호 정확 일치 조회, 오프라인 회귀 시험)
 0.2.25 - explainer-video 조각 도구를 python3 -I로 실행할 때 같은 폴더 모듈을 못 찾던 문제 수정

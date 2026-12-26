@@ -41,16 +41,17 @@ if (-not $rejected) { throw 'Failed Codex installation reported as success' }
 # Verify the Claude installer sits inside a selected-host condition.
 $npmInstall = $ast.Find({ param($node) $node -is [System.Management.Automation.Language.CommandAst] -and $node.Extent.Text -like '*install -g @anthropic-ai/claude-code --loglevel*' }, $true)
 $guard = $npmInstall.Parent
-while ($guard -and -not ($guard -is [System.Management.Automation.Language.IfStatementAst] -and $guard.Clauses[0].Item1.Extent.Text -eq '$PluginHost -ne ''codex''')) { $guard = $guard.Parent }
+while ($guard -and -not ($guard -is [System.Management.Automation.Language.IfStatementAst] -and $guard.Clauses[0].Item1.Extent.Text -eq '$PluginHost -in @(''claude'', ''both'', ''all'')')) { $guard = $guard.Parent }
 if (-not $guard) { throw 'Claude npm install is not guarded by host selection' }
 $packageList = $ast.Find({ param($node) $node -is [System.Management.Automation.Language.AssignmentStatementAst] -and $node.Left.Extent.Text -eq '$packages' }, $true)
-$packageFilter = $ast.Find({ param($node) $node -is [System.Management.Automation.Language.IfStatementAst] -and $node.Clauses[0].Item1.Extent.Text -eq '$PluginHost -eq ''codex''' -and $node.Extent.Text -like '*$packages*' }, $true)
-foreach ($selected in @('claude', 'codex', 'both')) {
+$packageFilter = $ast.Find({ param($node) $node -is [System.Management.Automation.Language.IfStatementAst] -and $node.Clauses[0].Item1.Extent.Text -eq '$PluginHost -in @(''codex'', ''antigravity'')' -and $node.Extent.Text -like '*$packages*' }, $true)
+foreach ($selected in @('claude', 'codex', 'both', 'antigravity', 'all')) {
+    if ((Resolve-PluginHost -Requested $selected) -ne $selected) { throw 'Explicit host ignored' }
     $PluginHost = $selected
     . ([scriptblock]::Create($packageList.Extent.Text))
     . ([scriptblock]::Create($packageFilter.Extent.Text))
     $ids = @($packages | ForEach-Object { $_.Ids[0] })
-    if ($selected -eq 'codex' -and ($ids -join ',') -ne 'Git.Git,OpenJS.NodeJS.LTS') { throw 'Codex pulled in optional toolkits' }
+    if ($selected -eq 'codex' -and ($ids -join ',') -ne 'Git.Git,OpenJS.NodeJS.LTS,Python.Python.3.12') { throw 'Codex pulled in optional toolkits' }
     if ($selected -ne 'codex' -and $ids -notcontains 'Python.Python.3.12') { throw 'Claude prerequisites changed' }
 }
 Write-Output 'ok - Windows parser, host detection, packages, failure handling, and Claude guard'
