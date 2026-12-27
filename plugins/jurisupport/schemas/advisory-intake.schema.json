@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "자문 준비자료 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "packetId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,128}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "source": {
+      "enum": [
+        "local",
+        "web"
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(Z|[+-]\\d\\d:\\d\\d)$"
+    },
+    "presets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "enum": [
+              "ecommerce-preorder",
+              "platform-settlement",
+              "privacy-crossborder",
+              "digital-subscription",
+              "voucher-gifticon",
+              "ip-content-platform"
+            ]
+          },
+          "version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "questionId": {
+            "enum": [
+              "preorder.notice",
+              "preorder.cancelOnline",
+              "preorder.custom",
+              "preorder.defect",
+              "preorder.video",
+              "preorder.escrow",
+              "preorder.minor",
+              "preorder.review",
+              "platform.role",
+              "platform.contact",
+              "platform.privateSeller",
+              "platform.refund",
+              "platform.shipping",
+              "platform.schedule",
+              "platform.hold",
+              "platform.offset",
+              "privacy.signup",
+              "privacy.identifiers",
+              "privacy.controls",
+              "privacy.tracking",
+              "privacy.abroad",
+              "privacy.delivery",
+              "privacy.marketing",
+              "privacy.automation",
+              "subscription.sample",
+              "subscription.parts",
+              "subscription.renew",
+              "subscription.price",
+              "subscription.trial",
+              "subscription.cancel",
+              "voucher.amount",
+              "voucher.issuer",
+              "voucher.prize",
+              "voucher.expiry",
+              "voucher.reminder",
+              "voucher.refund",
+              "voucher.balance",
+              "content.upload",
+              "content.report",
+              "content.pause",
+              "content.resume",
+              "content.fees",
+              "content.goods"
+            ]
+          },
+          "value": {
+            "enum": [
+              "yes",
+              "no",
+              "unknown",
+              "unanswered"
+            ]
+          }
+        },
+        "required": [
+          "questionId",
+          "value"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 43,
+      "uniqueItems": true
+    },
+    "publicUrls": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https?://[^/@?#\\s]+(/[^?#\\s]*)?$",
+        "maxLength": 2048
+      },
+      "minItems": 0,
+      "maxItems": 20,
+      "uniqueItems": true
+    },
+    "attachmentRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{1,128}$"
+      },
+      "minItems": 0,
+      "maxItems": 100,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "packetId",
+    "revision",
+    "source",
+    "createdAt",
+    "presets",
+    "answers",
+    "publicUrls",
+    "attachmentRefs"
+  ]
+}

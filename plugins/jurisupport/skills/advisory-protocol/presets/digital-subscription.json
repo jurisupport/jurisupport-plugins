@@ -1,0 +1,37 @@
+{
+  "id": "digital-subscription",
+  "version": 1,
+  "title": "디지털 콘텐츠 · 구독",
+  "questions": [
+    {
+      "id": "subscription.sample",
+      "title": "구매 전에 콘텐츠 일부를 보거나 들을 수 있나요?",
+      "material": "미리보기 화면"
+    },
+    {
+      "id": "subscription.parts",
+      "title": "묶음 상품에서 이용을 시작하지 않은 콘텐츠를 구분하나요?",
+      "material": "이용 기록의 빈 양식과 부분 취소 화면"
+    },
+    {
+      "id": "subscription.renew",
+      "title": "결제 주기와 다음 결제일을 확인할 수 있나요?",
+      "material": "구독 관리 화면"
+    },
+    {
+      "id": "subscription.price",
+      "title": "정기결제 금액이 오르기 전에 동의를 받나요?",
+      "material": "금액 변경 안내와 동의 시점"
+    },
+    {
+      "id": "subscription.trial",
+      "title": "무료 체험이 유료로 바뀌기 전에 동의를 받나요?",
+      "material": "체험 전환 일정과 확인 화면"
+    },
+    {
+      "id": "subscription.cancel",
+      "title": "구독 신청에 쓴 앱이나 웹에서 바로 해지를 요청할 수 있나요?",
+      "material": "구독 해지 경로와 처리 시점"
+    }
+  ]
+}

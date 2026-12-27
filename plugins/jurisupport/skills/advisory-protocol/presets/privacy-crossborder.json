@@ -1,0 +1,47 @@
+{
+  "id": "privacy-crossborder",
+  "version": 1,
+  "title": "개인정보 · 국외이전",
+  "questions": [
+    {
+      "id": "privacy.signup",
+      "title": "가입 화면에서 필수 항목과 선택 항목을 나누어 보여 주나요?",
+      "material": "가입 화면과 항목별 이용 목적"
+    },
+    {
+      "id": "privacy.identifiers",
+      "title": "정산할 때 주민등록번호나 계좌번호를 수집하나요?",
+      "material": "실제 번호를 지운 수집 양식과 보관 기준"
+    },
+    {
+      "id": "privacy.controls",
+      "title": "정산 정보의 암호화 방식과 열람 담당자가 정해져 있나요?",
+      "material": "비밀값을 제외한 접근권한 관리표"
+    },
+    {
+      "id": "privacy.tracking",
+      "title": "서비스에 접속하면 외부 분석·광고 도구로 정보가 전송되나요?",
+      "material": "외부 도구 이름과 전송 항목 목록"
+    },
+    {
+      "id": "privacy.abroad",
+      "title": "다른 나라의 서버에 정보를 보관하거나 해외에서 조회하나요?",
+      "material": "서비스별 처리 국가와 위탁업체 목록"
+    },
+    {
+      "id": "privacy.delivery",
+      "title": "고객의 배송지를 배송사 외에 판매자나 제작사에도 전달하나요?",
+      "material": "배송 정보 전달 경로와 계약"
+    },
+    {
+      "id": "privacy.marketing",
+      "title": "광고 수신 여부와 야간 수신 여부를 각각 선택할 수 있나요?",
+      "material": "광고 수신 설정과 철회 화면"
+    },
+    {
+      "id": "privacy.automation",
+      "title": "사람의 검토 없이 시스템이 가입·거래 가능 여부를 결정하나요?",
+      "material": "자동 결정 절차와 이의 신청 안내"
+    }
+  ]
+}
