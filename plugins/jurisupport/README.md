@@ -1,10 +1,12 @@
 # JuriSupport
 
-**Claude Code·Codex·Antigravity에서 사용하는** 한국 송무 워크플로우와 변호사 개인 프로필 완성 플러그인. 사건 인테이크부터 서면 정본 등록·PDF 추출까지 일관된 절차로 처리하고, 본인의 업무 경험과 자료를 바탕으로 스스로 읽고 활용할 수 있는 개인 프로필을 완성해 원하면 JuriSupport에도 올릴 수 있게 돕는다. 법원 전자제출 자체는 자동화하지 않으며, 사용자가 직접 수행한다.
+**Claude Code·Codex·Antigravity에서 사용하는** 한국 송무·기업 자문 워크플로우와 변호사 개인 프로필 완성 플러그인. 사건 인테이크부터 서면 정본 등록·PDF 추출까지 일관된 절차로 처리하고, 본인의 업무 경험과 자료를 바탕으로 스스로 읽고 활용할 수 있는 개인 프로필을 완성해 원하면 JuriSupport에도 올릴 수 있게 돕는다. 법원 전자제출 자체는 자동화하지 않으며, 사용자가 직접 수행한다.
 
 ## 무엇이 들어있나
 
 ### 스킬 (이 플러그인)
+- **[advisory-protocol](skills/advisory-protocol/SKILL.md)** - 기업 자문 접수, 공개 현황 실사, 의견서·신구대조표와 의뢰인 후속 점검표 작성. [자문 모듈 사용 안내](docs/advisory-workflow-guide.md)
+- **[advisory-audit](skills/advisory-audit/SKILL.md)** - 자문 문서의 7개 항목과 긴급 시정 후보를 확인한다. 검토본과 전달본은 별도 생성하며 자동 발송하지 않는다.
 - **[shared-workspace](skills/shared-workspace/SKILL.md)** - 사무소 공동 기억, 사건별 업무 인계, 개인 스킬 동기화와 복원. Python 3.9 이상을 사용한다.
 - **`/jurisupport:cold-start-interview`** - 사무소 플레이북 학습 (최초 1회). 의뢰인 호칭 규칙, 인용 표기 정책, 파일 포맷, 사건기록 저장 위치, CSV 사건 인덱스 경로 등을 인터뷰하여 `~/.jurisupport/playbook.md`를 채운다.
 - **`/jurisupport:brief-protocol`** - 준비서면 작성 표준 절차 (intake → 사건기록 → 쟁점 → 교과서·판결 검증 → MD 초안 → 정본 등록 → PDF 추출까지의 오케스트레이션).
@@ -229,6 +231,11 @@ git commit -m "Keep the public playbook aligned with supported workflows"
 
 ## 버전
 
+0.3.2 - 기준일별 법령·별표와 공정위 원문 대조, 교체 범위·단서·역할 비교, 기존 도식화 의견서 전달본 분리 및 다쪽 A4 검사.
+
+0.3.1 - 민원에 따른 선별 환불 권고와 해당 방침의 폐기 권고를 구분하고, 여러 줄에 걸친 법 적용 배제 및 판매 종료 후 취소 제한 안내를 점검한다.
+
+0.3.0 - 기업 자문 작성과 전달 전 점검, 의뢰인 준비자료 접수 및 도식화 문서 생성. 웹 연계는 해당 서버 버전에서 지원한다.
 
 0.2.28 - 계정별 동기화, 오프라인 복구, 스킬 검토 대기, 사무소 선택 공유. 별도 서버 적용이 필요하다.
 
