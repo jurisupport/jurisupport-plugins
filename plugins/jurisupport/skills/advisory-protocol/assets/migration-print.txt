@@ -1,0 +1,47 @@
+.page { line-height: 1.55; }
+.page p { white-space: normal; margin: .5em 0; }
+.page .note, .page .diagram-cap, .page .clause-note { color: #40616a; }
+.page .doc-kicker { color: #145f58; font-weight: 700; }
+.page .meta-grid { padding: 15px 0; border-bottom: 1px solid #b5cac7; }
+.page .meta-grid div { margin-bottom: 6px; }
+.page .meta-grid b { color: #145f58; }
+.page h2 { border-top: 3px solid #145f58; }
+.page h3, .page h4, .page .clause-title, .page .warn-title {
+  color: #145f58; font-size: 15pt; font-weight: 700; margin: 22px 0 10px; break-after: avoid;
+}
+.page .warn-title, .page .b-red { color: #8a3728; }
+.page .b-grn { color: #145f58; }
+.page .b-yel { color: #84520b; }
+.page .badge { font-weight: 700; }
+.page table { border-collapse: collapse; table-layout: fixed; width: 100%; margin: 16px 0; }
+.page th, .page td { text-align: left; vertical-align: top; padding: 9px 8px; border-bottom: 1px solid #bccdcf; }
+.page th { color: white; background: #154950; }
+.page tr { break-inside: avoid; }
+.page thead { break-after: avoid; }
+.page tr:nth-child(even) { background: #f4f8f7; }
+.page th:first-child { width: 22%; }
+.page th:nth-child(2):nth-last-child(2) { width: 33%; }
+.page th:first-child:nth-last-child(4) { width: 15%; }
+.page th:first-child:nth-last-child(4) + th { width: 22%; }
+.page th:nth-child(3):nth-last-child(2) { width: 28%; }
+.page table:last-of-type th:first-child:nth-last-child(4) { width: 10%; }
+.page table:last-of-type th:nth-child(3):nth-last-child(2) { width: 42%; }
+.page code { font: inherit; }
+.page .diagram-title { margin-top: 25px; break-inside: avoid; break-after: avoid; font-size: 15pt; font-weight: 700; }
+.page .diagram-tag { color: #145f58; }
+.page figure { margin-top: 12px; break-after: avoid; }
+.page figcaption { font-size: inherit; }
+.page .term { padding: 10px 14px; background: #f3f7f6; border-left: 4px solid #4a7976; }
+.page .term b { color: #145f58; }
+.page .term p { margin: 3px 0 0; white-space: normal; }
+.page .diagram-cap { padding-top: 8px; }
+.page .clause-box { border-left: 3px solid #59918c; padding-left: 14px; }
+.page .clause-note, .page .clause-title, .page h2, .page h3, .page h4 { break-inside: avoid; break-after: avoid; }
+.page .sign-box { text-align: right; break-inside: avoid; }
+.page .sign-box .note { text-align: left; }
+.internal p { white-space: pre-line; overflow-wrap: anywhere; margin-bottom: 1.2em; }
+@media screen and (max-width: 760px) {
+  .page table { display: block; overflow-x: auto; }
+  .page tr { display: table-row; }
+  .page th { min-width: 9em; }
+}
