@@ -1,0 +1,408 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "내부 자문 점검 결과",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "alerts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "const": "URGENT_ACTION"
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "line": {
+                  "type": "integer"
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "line",
+                "quote"
+              ]
+            }
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "code",
+          "action"
+        ]
+      }
+    },
+    "verdict": {
+      "enum": [
+        "SEND",
+        "REVISE",
+        "REDESIGN"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "OPINION",
+        "CONTRACT",
+        "TERMS",
+        "COMPLIANCE"
+      ]
+    },
+    "fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "reviewer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "asOf": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "gate": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "line": {
+            "type": "integer"
+          },
+          "severity": {
+            "enum": [
+              "REVISE",
+              "REDESIGN"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "gate",
+          "rule",
+          "file",
+          "line",
+          "severity",
+          "action"
+        ]
+      }
+    },
+    "surfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "numbers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "matches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "line": {
+                  "type": "integer"
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "line",
+                "quote"
+              ]
+            }
+          }
+        },
+        "required": [
+          "file",
+          "numbers",
+          "matches"
+        ]
+      }
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "G1": {
+          "$ref": "#/$defs/gate"
+        },
+        "G2": {
+          "$ref": "#/$defs/gate"
+        },
+        "G3": {
+          "$ref": "#/$defs/gate"
+        },
+        "G4": {
+          "$ref": "#/$defs/gate"
+        },
+        "G5": {
+          "$ref": "#/$defs/gate"
+        },
+        "G6": {
+          "$ref": "#/$defs/gate"
+        },
+        "G7": {
+          "$ref": "#/$defs/gate"
+        }
+      },
+      "required": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ]
+    },
+    "clauseCheck": {
+      "type": "object",
+      "properties": {
+        "article": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "before": {
+          "type": "string"
+        },
+        "after": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "preserved": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "rule": {
+                "type": "string"
+              },
+              "action": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer"
+              },
+              "source": {
+                "enum": [
+                  "original",
+                  "amendment"
+                ]
+              }
+            },
+            "required": [
+              "rule",
+              "action",
+              "line",
+              "source"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "article",
+        "scope",
+        "before",
+        "after",
+        "preserved",
+        "issues"
+      ],
+      "additionalProperties": false
+    },
+    "authorityCheck": {
+      "type": "object",
+      "properties": {
+        "asOf": {
+          "type": "string",
+          "format": "date"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "parsed",
+                  "unverified"
+                ]
+              }
+            },
+            "required": [
+              "file",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "provisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "topic": {
+                "type": "string"
+              },
+              "law": {
+                "type": "string"
+              },
+              "article": {
+                "type": "string"
+              },
+              "effective": {
+                "type": "string"
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "topic",
+              "law",
+              "article",
+              "effective",
+              "lines"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "schedule": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "standardTerms": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "asOf",
+        "sources",
+        "provisions"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "alerts",
+    "verdict",
+    "mode",
+    "fingerprint",
+    "reviewer",
+    "asOf",
+    "issues",
+    "surfaces",
+    "gates"
+  ],
+  "$defs": {
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "PASS",
+            "UNKNOWN",
+            "NA",
+            "FAIL"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "structural": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status",
+        "reason"
+      ]
+    }
+  }
+}
