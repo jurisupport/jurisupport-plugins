@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$label</title>
+<style>
+@page { size: A4; margin: 16mm; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: #172e38; background: #e8efef;
+  font: 14pt/1.65 "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+main {
+  margin: 30px auto; padding: 16mm; width: 210mm; max-width: 100%; background: white;
+  box-shadow: 0 6px 40px #09253614;
+}
+header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 18px;
+  border-top: 5px solid #173741; padding: 14px 0 30px; color: #176257; font-weight: 700; }
+small, .note, header { font-size: 12pt; color: #41616a; }
+h1, h2, h3, p, figure, ol { margin: 0; }
+h1 { font-size: 25pt; line-height: 1.35; letter-spacing: -.03em; margin-bottom: 22px; }
+h2, figcaption { font-size: 17pt; color: #145f58; font-weight: 700; line-height: 1.45; }
+h2 { border-top: 1px solid #b5cac7; padding-top: 16px; margin: 30px 0 12px; }
+h3 { font-size: inherit; }
+h1, h2, h3, h4, header, figcaption { break-after: avoid; }
+p { white-space: pre-line; orphans: 2; widows: 2; }
+.lead { padding: 18px 22px; background: #eef6f2; border-left: 5px solid #187366; }
+figure { margin-top: 34px; break-inside: avoid; }
+figcaption { margin-bottom: 14px; }
+svg { display: block; width: 100%; height: auto; }
+svg text { font-size: 16pt; font-weight: 600; text-anchor: middle; }
+ol { padding-left: 1.4em; }
+li, .action, .term, tr, svg { break-inside: avoid; }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+td, th { overflow-wrap: anywhere; vertical-align: top; }
+thead { display: table-header-group; }
+.action, .term { padding: 12px 0; border-bottom: 1px solid #d6e0dd; }
+.action label { display: flex; align-items: baseline; gap: 12px; cursor: pointer; }
+.action input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: #135e52; }
+.action .note { margin-top: 4px; }
+.blank { padding-top: 30px; border-bottom: 1px dotted #76898a; }
+.scroller { overflow-x: auto; }
+@media screen and (max-width: 760px) {
+  main { margin: 0 auto; padding: 24px 18px; }
+  svg { min-width: 650px; }
+  h1 { font-size: 21pt; }
+}
+@media print {
+  body { background: white; font-size: 14.02pt; }
+  main { margin: 0; padding: 0; width: 178mm; box-shadow: none; }
+  .scroller { overflow: visible; }
+}
+$review_style
+</style>
+</head>
+<body>
+$review
+<main>
+<header><span>JuriSupport　/　$label</span><span>$as_of　·　$version</span></header>
+<h1>$title</h1>
+$content
+</main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "id": "ecommerce-preorder",
+  "version": 1,
+  "title": "이커머스 · 선주문",
+  "questions": [
+    {
+      "id": "preorder.notice",
+      "title": "구매 전에 예약판매 마감일과 취소 방법을 함께 보여 주나요?",
+      "material": "상품 상세 화면과 취소 안내"
+    },
+    {
+      "id": "preorder.cancelOnline",
+      "title": "모집 마감 후에도 배송 전에 온라인에서 취소를 요청할 수 있나요?",
+      "material": "주문 내역의 취소 버튼과 처리 절차"
+    },
+    {
+      "id": "preorder.custom",
+      "title": "구매자가 정한 문구나 치수에 맞춰 개별 제작하나요?",
+      "material": "주문 옵션 및 실제 제작 명세"
+    },
+    {
+      "id": "preorder.defect",
+      "title": "상품에 하자가 있을 때 접수 기간과 방법을 안내하나요?",
+      "material": "교환·반품 안내와 접수 양식"
+    },
+    {
+      "id": "preorder.video",
+      "title": "하자 접수 시 개봉 영상을 꼭 제출해야 하나요?",
+      "material": "고객센터의 하자 증빙 안내"
+    },
+    {
+      "id": "preorder.escrow",
+      "title": "계좌이체 시 결제대금 예치 서비스를 선택할 수 있나요?",
+      "material": "계좌이체 화면과 결제사 약정"
+    },
+    {
+      "id": "preorder.minor",
+      "title": "미성년자 구매에 관한 별도 안내가 있나요?",
+      "material": "주문 단계의 미성년자 안내"
+    },
+    {
+      "id": "preorder.review",
+      "title": "후기 수집·게시 기준을 공개하나요?",
+      "material": "후기 작성 화면과 운영 기준"
+    }
+  ]
+}

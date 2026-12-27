@@ -1,0 +1,24 @@
+name: Advisory module
+on:
+  push:
+    paths:
+      - 'plugins/jurisupport/**'
+      - 'tests/advisory*_test.py'
+      - '.github/workflows/advisory.yml'
+  pull_request:
+    paths:
+      - 'plugins/jurisupport/**'
+      - 'tests/advisory*_test.py'
+      - '.github/workflows/advisory.yml'
+permissions:
+  contents: read
+jobs:
+  advisory:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify packaged skills, intake contracts and offline print output
+        run: |
+          test -x "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+          python3 -B tests/host_compatibility_test.py
+          python3 -B -m unittest discover -s tests -p 'advisory*_test.py'

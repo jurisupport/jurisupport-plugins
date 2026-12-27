@@ -1,0 +1,37 @@
+{
+  "id": "ip-content-platform",
+  "version": 1,
+  "title": "지식재산 · 콘텐츠",
+  "questions": [
+    {
+      "id": "content.upload",
+      "title": "이용자가 직접 만든 글·이미지·영상을 게시할 수 있나요?",
+      "material": "게시 화면과 콘텐츠 이용 범위"
+    },
+    {
+      "id": "content.report",
+      "title": "권리 침해 신고를 접수하는 연락처나 메뉴가 공개되어 있나요?",
+      "material": "신고 접수 페이지와 담당 부서"
+    },
+    {
+      "id": "content.pause",
+      "title": "신고가 접수되면 게시물을 임시로 가리는 절차가 있나요?",
+      "material": "임시 조치 처리 절차"
+    },
+    {
+      "id": "content.resume",
+      "title": "게시자가 이의를 제기하거나 게시 재개를 요청할 수 있나요?",
+      "material": "재개 접수 화면과 처리 일정"
+    },
+    {
+      "id": "content.fees",
+      "title": "게시물과 연결된 상품이 팔리면 플랫폼이 수수료를 받나요?",
+      "material": "판매 수수료표와 거래 흐름"
+    },
+    {
+      "id": "content.goods",
+      "title": "실물 상품에 쓴 이미지나 캐릭터의 이용 허락을 확인하나요?",
+      "material": "권리 확인 절차와 이용 허락 계약"
+    }
+  ]
+}

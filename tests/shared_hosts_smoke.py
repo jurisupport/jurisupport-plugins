@@ -59,6 +59,17 @@ with tempfile.TemporaryDirectory(prefix="shared workspace ") as temp:
     agy = home / ".gemini/config/plugins/jurisupport"
     version = json.loads((plugin / ".codex-plugin/plugin.json").read_text())["version"]
     codex = home / ".codex/plugins/cache/jurisupport-plugins/jurisupport" / version
+    claude = home / ".claude/plugins/cache/jurisupport-plugins/jurisupport" / version
+    for i, folder in enumerate((claude, codex, agy)):
+        out = home / f"advisory candidate {i}"
+        sample = folder / "skills/advisory-protocol/assets/opinion-example.json"
+        assert (folder / "schemas/advisory-intake.schema.json").is_file()
+        assert len(list((folder / "skills/advisory-protocol/presets").glob("*.json"))) == 6
+        call(sys.executable, "-I", "-B", folder / "tools/advisory/render_opinion.py", sample, "--out", out)
+        scan = json.loads(call(sys.executable, "-I", "-B", folder / "tools/advisory/lint_advisory.py", out / "client.html"))
+        assert not scan["issues"] and scan["verdict"] == "REVISE"
+    print("Advisory assets, rendering and unreviewed verdict OK")
+
     def run(folder, *args, data=""):
         script = folder / "skills/shared-workspace/shared.py"
         return json.loads(call(sys.executable, "-I", "-B", script, *args, data=data))

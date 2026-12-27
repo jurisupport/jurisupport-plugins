@@ -9,7 +9,7 @@
 ![Locale](https://img.shields.io/badge/Locale-ko--KR-red)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-Supported-orange)
 ![Codex](https://img.shields.io/badge/Codex-Supported-blue)
-![Version](https://img.shields.io/badge/Version-0.2.28-green)
+![Version](https://img.shields.io/badge/Version-0.3.2-green)
 
 ## Claude Code에 링크를 주고 설치 맡기기
 
@@ -48,6 +48,10 @@ korean-law MCP는 [브라우저 초기설정 지원](guides/07_law_openapi_key.m
 > 🏆 **제15회 변호사시험 선택형 3과목 평가에서 각각 3회 만점** — JuriSupport 법률 리서치 도구 사용 조건에서 [공법 40/40](https://github.com/jurisupport/korean-bar-exam-agent-eval)·[민사법 70/70](https://github.com/jurisupport/korean-bar-exam-agent-eval-civil)·[형사법 40/40](https://github.com/jurisupport/korean-bar-exam-agent-eval-criminal)을 각각 3회 모두 기록했습니다.
 
 ---
+
+## 0.3.2 기업 자문 모듈
+
+[자문 모듈 사용 안내](plugins/jurisupport/docs/advisory-workflow-guide.md)에서 자문 준비자료 접수, 공개 화면 대조, 의견서 작성과 전달 전 점검을 확인하세요. `advisory-protocol`과 `advisory-audit`는 로컬에서 사용할 수 있습니다. 웹 질문지와 PIN 열람은 자문 기능이 적용된 서버에서만 지원합니다. 의뢰인용 사실수집 패키지는 별도입니다.
 
 ## 0.2.28 공동 메모리와 스킬
 
